@@ -1,0 +1,86 @@
+import mongoose from 'mongoose';
+
+const bidSchema = new mongoose.Schema({
+    bidder: { type: mongoose.Schema.ObjectId, ref: 'User', required: true },
+    bidAmount: { type: Number, required: true },
+    bidTime: { type: Date, default: Date.now }
+});
+
+const productSchema = new mongoose.Schema({
+    itemName: {
+        type: String,
+        required: true,
+        trim: true,
+    },
+    itemDescription: {
+        type: String,
+        required: true,
+    },
+    itemCategory: {
+        type: String,
+        required: true,
+    },
+    itemPhoto: {
+        type: String,
+    },
+    startingPrice: {
+        type: Number,
+        required: true,
+    },
+    currentPrice: {
+        type: Number,
+        default: 0,
+    },
+    itemStartDate: {
+        type: Date,
+        default: Date.now,
+    },
+    itemEndDate: {
+        type: Date,
+        required: true,
+    },
+    seller: {
+        type: mongoose.Schema.ObjectId,
+        ref: 'User',
+        required: true,
+    },
+    bids: [bidSchema],
+    winner: {
+        type: mongoose.Schema.ObjectId,
+        ref: 'User',
+        default: null
+    },
+    isSold: {
+        type: Boolean,
+        default: false,
+    },
+    status: {
+        type: String,
+        enum: ['active', 'ended', 'paid', 'delivered', 'cancelled'],
+        default: 'active',
+    },
+    // Areca nut specific fields
+    variety: {
+        type: mongoose.Schema.ObjectId,
+        ref: 'Variety',
+    },
+    quantity: {
+        type: Number, // in kg
+    },
+    grade: {
+        type: String,
+        enum: ['Premium', 'Grade A', 'Grade B', 'Grade C'],
+    },
+    origin: {
+        type: String,
+    },
+    moistureContent: {
+        type: Number, // percentage
+    },
+    harvestDate: {
+        type: Date,
+    },
+}, { timestamps: true });
+
+const Product = mongoose.model('Product', productSchema);
+export default Product;
